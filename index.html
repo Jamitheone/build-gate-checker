@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Build Gate Checker</title>
+<meta name="description" content="Enter your basketball sim MyPLAYER attributes and see which badges, takeovers and dribble animations you've unlocked, which are locked, and how many points away. Offline, no account." />
+<style>
+  :root{
+    --bg:#0c1020; --card:#141a2e; --card2:#1b2238; --line:#263050;
+    --ink:#eef2fb; --mut:#8b96b4; --accent:#f06f2d; --accent2:#ffb27a;
+    --go:#36d07f; --go-bg:#113524; --lock:#f0b24a; --lock-bg:#30260f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  header{padding:22px 18px 10px;max-width:760px;margin:0 auto}
+  h1{margin:0;font-size:24px;letter-spacing:-.02em}
+  h1 b{color:var(--accent)}
+  .sub{color:var(--mut);font-size:13.5px;margin-top:4px}
+  main{max-width:760px;margin:0 auto;padding:8px 14px 60px;display:grid;gap:16px}
+  .count{display:flex;align-items:baseline;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .count .big{font-size:30px;font-weight:700;color:var(--go)}
+  .count .nb{margin-left:auto;text-align:right;font-size:13px;color:var(--mut)}
+  .count .nb b{color:var(--accent2);font-weight:600}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .sec-h{padding:12px 16px;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);border-bottom:1px solid var(--line);background:var(--card2)}
+  .grp{padding:6px 10px}
+  .grp .glabel{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);padding:8px 6px 4px;font-weight:600}
+  .row{display:flex;align-items:center;gap:10px;padding:7px 6px;border-bottom:1px solid #1c2440}
+  .row:last-child{border-bottom:0}
+  .row .nm{flex:1;font-size:14.5px}
+  .row input{width:52px;background:#0c1122;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 6px;font-size:15px;text-align:center}
+  .row input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+  .row .slash{color:var(--mut);font-size:13px}
+  .row input.cap{color:var(--mut);width:46px}
+  .gate{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #1c2440;font-size:14.5px}
+  .gate:last-child{border-bottom:0}
+  .gate .gn{flex:1}
+  .gate .gc{font-size:11px;color:var(--mut)}
+  .pill{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .pill.go{background:var(--go-bg);color:var(--go)}
+  .pill.lock{background:var(--lock-bg);color:var(--lock)}
+  .gate.locked .gn{color:var(--mut)}
+  .bar{display:flex;gap:8px;padding:12px 14px}
+  button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px;font-size:14px;font-weight:600;cursor:pointer}
+  button:active{transform:translateY(1px)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#1a0d04}
+  footer{max-width:760px;margin:0 auto;padding:4px 20px 40px;color:var(--mut);font-size:12px}
+  footer .vc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+  a{color:var(--accent2)}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c1020"><link rel="apple-touch-icon" href="icon-192.png"></head>
+<body>
+<header>
+  <h1>Build <b>Gate</b> Checker</h1>
+  <div class="sub">Enter your MyPLAYER attributes. See every badge, takeover and dribble animation you've unlocked, which are locked, and how many points away.</div>
+</header>
+<main>
+  <div class="count">
+    <span class="big" id="countUnlocked">0</span>
+    <span style="color:var(--mut)">of <span id="countTotal">0</span> unlocked</span>
+    <span class="nb" id="nextBuy"></span>
+  </div>
+  <section>
+    <div class="sec-h">Your attributes</div>
+    <div id="attrs"></div>
+    <div class="bar">
+      <button id="reset">Reset to reference build</button>
+      <button id="zero">Zero all</button>
+    </div>
+  </section>
+  <section>
+    <div class="sec-h">Gates</div>
+    <div id="gates"></div>
+  </section>
+</main>
+<footer>
+  <div class="vc"><b>No fake VC prices.</b> The VC cost per attribute point has never been shown in any verified source, so this tool shows <b>point gaps</b> (how many points to the next unlock), never an invented VC number.</div>
+  Gates are from verified NBA 2K27 research. Caps are build-specific, edit them for your build. Runs fully on your device, offline, no account. Open-source.
+</footer>
+<script src="data.js"></script>
+<script src="gates.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script></body>
+</html>
